@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  todo:
+    image: pandamanaaja/item-todo:latest
+    container_name: pandamanaaja-todo-task
+    ports:
+      - "7000:5000"
+    volumes:
+      - ./todos.json:/app/todos.json
+    networks:
+      - skola-net
+
+networks:
+  skola-net:
+    name: skola-net
+    driver: bridge
